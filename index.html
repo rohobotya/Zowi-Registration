@@ -1,153 +1,30 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Zowi Login & Registration</title>
+  <title>Zowi Branding And Promotion Company</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .container {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      width: 100%;
-      max-width: 400px;
-    }
-    h2 {
-      text-align: center;
-    }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin: 5px 0 15px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #28a745;
-      border: none;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      text-shadow: none;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
-    }
-    button:hover {
-      background: #218838;
-      transform: scale(1.02);
-    }
-    .toggle-btn {
-      background: #007bff;
-      margin-top: 10px;
-    }
-    .toggle-btn:hover {
-      background: #0069d9;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="container">
-  <h2 id="form-title">Login</h2>
-  <input type="text" id="phone" placeholder="Phone Number" required>
-  <input type="password" id="password" placeholder="Password" required>
-  <button id="action-btn">Login</button>
-  <button class="toggle-btn" onclick="toggleForm()">Switch to Register</button>
-</div>
-
-<!-- Firebase Compat Libraries for v9 -->
-<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-
-<script>
-  // Firebase config
-  const firebaseConfig = {
-    apiKey: "AIzaSyAiivzpIEsKhfOe2EMY3m3OxBmXjdAL8pQ",
-    authDomain: "zowi-9f8e8.firebaseapp.com",
-    databaseURL: "https://zowi-9f8e8-default-rtdb.firebaseio.com",
-    projectId: "zowi-9f8e8",
-    storageBucket: "zowi-9f8e8.firebasestorage.app",
-    messagingSenderId: "581091477130",
-    appId: "1:581091477130:web:6f465c9ce5a8eba406cf73",
-    measurementId: "G-Z5B6MMXRPB"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const database = firebase.database();
-
-  let isLogin = true;
-
-  function toggleForm() {
-    isLogin = !isLogin;
-    document.getElementById("form-title").innerText = isLogin ? "Login" : "Register";
-    document.getElementById("action-btn").innerText = isLogin ? "Login" : "Register";
-  }
-
-  document.getElementById("action-btn").addEventListener("click", function() {
-    const phone = document.getElementById("phone").value.trim();
-    const password = document.getElementById("password").value;
-
-    if (!phone || !password) {
-      alert("Please fill in all fields.");
-      return;
-    }
-
-    const email = phone + "@zowi.com"; // Treat phone as email
-
-    if (isLogin) {
-      // Login logic
-      auth.signInWithEmailAndPassword(email, password)
-        .then(userCredential => {
-          const uid = userCredential.user.uid;
-          database.ref("users/" + uid + "/approved").once("value").then(snapshot => {
-            if (snapshot.val() === true || phone === "0968623529") {
-              window.location.href = "https://rohobotya.github.io/www.zowipromotion.com/";
-            } else {
-              alert("Your account is not approved yet. Please wait for admin approval.");
-              auth.signOut();
-            }
-          });
-        })
-        .catch(error => {
-          alert("Login Error: " + error.message);
-        });
-    } else {
-      // Registration logic
-      auth.createUserWithEmailAndPassword(email, password)
-        .then(userCredential => {
-          const uid = userCredential.user.uid;
-          const approved = (phone === "0968623529"); // Auto approve admin
-          database.ref("users/" + uid).set({
-            phone: phone,
-            approved: approved
-          }).then(() => {
-            alert(approved ? "Admin account created and approved!" : "Registration successful! Wait for admin approval.");
-          });
-        })
-        .catch(error => {
-          alert("Registration Error: " + error.message);
-        });
-    }
-  });
-</script>
-
-</body>
-</html>
+  <header>
+    <h1>Zowi Branding And Promotion Company</h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="referral.html">Referral Program</a>
+      <a href="apply.html">Apply</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h2>Empowering Businesses & Talent in Ethiopia</h2>
+      <p>Connecting organizations with top talent and promoting outstanding products and services.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoB0_7-WTpT7nBlCvTtjJ8G-SOAxu9nE0updTIApjwDUPW2A/viewform?usp=sharing" class="cta-button" target="_blank">Sign Up / Apply Now</a>
+    </section>
+    <section class="hero">
+      <a href="https://rohobotya.github.io/Sms/" class="cta-button" target="_blank">send Request</a>
+    </section>
+  </head>
+<body>
